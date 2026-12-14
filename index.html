@@ -197,16 +197,18 @@ html{background:var(--bg)}
   .bio-photo.open{border:3px dashed var(--line);color:var(--soft);font-family:'Instrument Sans',sans-serif;font-size:20px;font-weight:600}
   .bio h3{font-size:32px}
   .bio-role{margin-top:4px;color:var(--soft);font-weight:600}
-  .bio-text{margin-top:16px;line-height:1.6}
+  .bio-meta{margin-top:10px;font-size:15px;line-height:1.5;color:var(--soft);white-space:pre-line}
+  .bio-text{margin-top:16px;line-height:1.6;text-align:left}
+  .bio-meta:empty,.bio-text:empty{display:none}
   .bio-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
   </style>
   <div class="band" style="border-top:1.5px solid var(--line)"><div class="wrap">
     <h2>Meet the board</h2>
     <ul class="board">
-      <li><button class="ph-photo" style="background:#B53B28" type="button" data-name="Elva Tang" data-role="President" data-initial="E" data-color="#B53B28" data-bio="[A short bio: major, year, and why Elva joined Hues for Humanity.]" aria-label="More about Elva Tang, President">E</button><p><b>Elva Tang</b><span class="role">President</span></p></li>
-      <li><button class="ph-photo" style="background:#B8862A" type="button" data-name="Matthew Kim" data-role="Vice President" data-initial="M" data-color="#B8862A" data-bio="[A short bio: major, year, and why Matthew joined Hues for Humanity.]" aria-label="More about Matthew Kim, Vice President">M</button><p><b>Matthew Kim</b><span class="role">Vice President</span></p></li>
-      <li><button class="ph-photo" style="background:#6B6B2E" type="button" data-name="Sage Slade" data-role="Secretary" data-initial="S" data-color="#6B6B2E" data-bio="[A short bio: major, year, and why Sage joined Hues for Humanity.]" aria-label="More about Sage Slade, Secretary">S</button><p><b>Sage Slade</b><span class="role">Secretary</span></p></li>
-      <li><button class="ph-photo" style="background:#5E7D9A" type="button" data-name="Gianna Matreaux" data-role="Treasurer" data-initial="G" data-color="#5E7D9A" data-bio="[A short bio: major, year, and why Gianna joined Hues for Humanity.]" aria-label="More about Gianna Matreaux, Treasurer">G</button><p><b>Gianna Matreaux</b><span class="role">Treasurer</span></p></li>
+      <li><button class="ph-photo" style="background:#B53B28" type="button" data-name="Elva Tang" data-role="President" data-initial="E" data-color="#B53B28" data-meta="Biological Sciences B.S.&#10;Minors in Digital Arts and Medical Humanities&#10;Class of 2028" data-bio="Elva founded Hues for Humanity to close a gap in arts education: public funding for the arts keeps getting cut, and private lessons cost too much for many families. As an artist herself, she knows how much creativity and mental stimulation matter. Hues for Humanity offers free art lessons to people who benefit from the arts but can’t take classes regularly." aria-label="More about Elva Tang, President">E</button><p><b>Elva Tang</b><span class="role">President</span></p></li>
+      <li><button class="ph-photo" style="background:#B8862A" type="button" data-name="Matthew Kim" data-role="Vice President" data-initial="M" data-color="#B8862A" data-meta="Public Health Sciences B.S.&#10;Class of 2029" data-bio="" aria-label="More about Matthew Kim, Vice President">M</button><p><b>Matthew Kim</b><span class="role">Vice President</span></p></li>
+      <li><button class="ph-photo" style="background:#6B6B2E" type="button" data-name="Sage Slade" data-role="Secretary" data-initial="S" data-color="#6B6B2E" data-meta="Psychology B.A.&#10;Minor in Film and Media Studies&#10;Class of 2028" data-bio="" aria-label="More about Sage Slade, Secretary">S</button><p><b>Sage Slade</b><span class="role">Secretary</span></p></li>
+      <li><button class="ph-photo" style="background:#5E7D9A" type="button" data-name="Gianna Matreaux" data-role="Treasurer" data-initial="G" data-color="#5E7D9A" data-meta="Developmental and Cell Biology B.S.&#10;Cognitive Sciences B.S.&#10;Class of 2028" data-bio="" aria-label="More about Gianna Matreaux, Treasurer">G</button><p><b>Gianna Matreaux</b><span class="role">Treasurer</span></p></li>
       <li class="open"><button class="ph-photo" type="button" data-name="Open position" data-role="Art Program Leader" data-initial="" data-color="" data-bio="This role is open. If you love art and want to help lead the club, come to our interest meeting or reach out through the Join us page." aria-label="More about the open Art Program Leader role">Open</button><p><b>Open position</b><span class="role">Art Program Leader</span></p></li>
       <li class="open"><button class="ph-photo" type="button" data-name="Open position" data-role="Events Coordinator" data-initial="" data-color="" data-bio="This role is open. If you love art and want to help lead the club, come to our interest meeting or reach out through the Join us page." aria-label="More about the open Events Coordinator role">Open</button><p><b>Open position</b><span class="role">Events Coordinator</span></p></li>
     </ul>
@@ -215,6 +217,7 @@ html{background:var(--bg)}
       <div class="bio-photo" id="bio-photo"></div>
       <h3 id="bio-name"></h3>
       <p class="bio-role" id="bio-role"></p>
+      <p class="bio-meta" id="bio-meta"></p>
       <p class="bio-text" id="bio-text"></p>
     </dialog>
   </div></div>
@@ -431,7 +434,8 @@ footer .contact svg{width:22px;height:22px;flex:none;fill:none;stroke:#E3A33B;st
       ph.textContent=isOpen?'Open':b.dataset.initial;
       document.getElementById('bio-name').textContent=b.dataset.name;
       document.getElementById('bio-role').textContent=b.dataset.role;
-      document.getElementById('bio-text').textContent=b.dataset.bio;
+      document.getElementById('bio-meta').textContent=b.dataset.meta||'';
+      document.getElementById('bio-text').textContent=b.dataset.bio||'';
       if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
     });
   }
