@@ -144,9 +144,10 @@ html{background:var(--bg)}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,64px);align-items:stretch}
 .split p+p{margin-top:14px}
 .who{display:grid;grid-auto-rows:1fr;gap:clamp(12px,1.6vw,18px);align-content:stretch}
-.who div{display:flex;gap:clamp(14px,1.6vw,20px);align-items:center;background:var(--card);padding:clamp(16px,2vw,24px) clamp(18px,2.4vw,28px);border-radius:22px;font-size:clamp(17px,1.6vw,20px)}
-.dot{flex:none;width:clamp(34px,3.4vw,44px);height:clamp(34px,3.4vw,44px);border-radius:50%}
-.who span{color:var(--soft);font-size:.85em}
+.who div{display:flex;gap:clamp(14px,2vw,26px);align-items:center;background:var(--card);padding:clamp(14px,1.8vw,22px) clamp(18px,2.4vw,28px);border-radius:22px;font-size:clamp(17px,1.65vw,21px);line-height:1.3}
+.dot{flex:none;width:clamp(32px,3.4vw,44px);height:clamp(32px,3.4vw,44px);border-radius:50%}
+.split>div:first-child p{font-size:clamp(15px,1.25vw,16px);line-height:1.6}
+.who span{display:block;margin-top:2px;color:var(--soft);font-size:.78em}
 @media(max-width:820px){.split{grid-template-columns:1fr}.who{grid-auto-rows:auto}}
 </style>
 <section class="page" id="p-about" data-page="about">
@@ -156,23 +157,24 @@ html{background:var(--bg)}
   </div></header>
   <div class="band"><div class="wrap split">
     <div>
-      <h2>We teach, not just visit.</h2>
+      <h2>Workshops designed to cultivate students’ creativity</h2>
       <p style="margin-top:16px">Hues for Humanity is a student-led group at UC Irvine. Our members are volunteer art teachers who lead simple, hands-on sessions where everyone makes something of their own.</p>
-      <p>We were inspired by My Colors. My Mind., the art program of Council on Aging – Southern California, and we partner with it to reach older adults across Orange County.</p>
+      <p>In every session, a volunteer teaches one simple technique step by step, then everyone paints a piece of their own. Supplies are free, and no experience is needed.</p>
+      <p>We believe art shouldn’t be a luxury. Making art is linked to lower stress, better mood, an active mind and a stronger sense of connection, and those benefits matter most for the people who are most often left out of creative spaces.</p>
       <p>We’re always looking to team up with more local nonprofits, schools and care communities. If your organization would like to bring hands-on art to the people you serve, we’d love to hear from you.</p>
       <p style="margin-top:20px"><a class="btn" href="#get-involved">Connect with us →</a></p>
     </div>
     <div class="who" role="list">
-      <div role="listitem"><span class="dot" style="background:var(--tom)"></span><p><b>Seniors</b> <span>· our first focus</span></p></div>
-      <div role="listitem"><span class="dot" style="background:var(--mar)"></span><p><b>Kids</b> <span>· low-income schools, next</span></p></div>
-      <div role="listitem"><span class="dot" style="background:var(--oli)"></span><p><b>Patients</b> <span>· hospitals and hospices, later</span></p></div>
-      <div role="listitem"><span class="dot" style="background:var(--lak)"></span><p><b>UCI students</b> <span>· our volunteer teachers</span></p></div>
+      <div role="listitem"><span class="dot" style="background:var(--tom)"></span><p><b>Seniors</b> <span>Partnering with COASC</span></p></div>
+      <div role="listitem"><span class="dot" style="background:var(--mar)"></span><p><b>Kids</b> <span>Low-income schools</span></p></div>
+      <div role="listitem"><span class="dot" style="background:var(--oli)"></span><p><b>Patients</b> <span>Hospitals and hospices</span></p></div>
+      <div role="listitem"><span class="dot" style="background:var(--lak)"></span><p><b>UCI students</b> <span>Our volunteer teachers</span></p></div>
     </div>
   </div></div>
   <div class="band" style="background:light-dark(#FFF8EA,#36261C);border-top:1.5px solid var(--line);padding-top:clamp(80px,10vw,136px);padding-bottom:clamp(80px,10vw,136px)"><div class="wrap" style="text-align:center">
     <h2 style="font-size:clamp(20px,2.2vw,24px);color:var(--tom)">Mission statement</h2>
     <p style="margin:clamp(28px,3.5vw,44px) auto 0;font-family:Gloock,Georgia,serif;font-size:clamp(44px,7vw,84px);line-height:1.1;max-width:14em;color:var(--ink)">Art education for all.</p>
-    <p style="margin:clamp(24px,3vw,36px) auto 0;font-size:clamp(18px,1.9vw,22px);line-height:1.6;max-width:36em;color:var(--soft)">Hues for Humanity brings free, hands-on art lessons to seniors, children in low-income schools, and hospital and hospice patients, people who rarely get the chance to make art. Trained UC Irvine student volunteers teach alongside partners who already serve these communities, so every participant leaves having made something of their own.</p>
+    <p style="margin:clamp(24px,3vw,36px) auto 0;font-size:clamp(18px,1.9vw,22px);line-height:1.6;max-width:36em;color:var(--soft)">Hues for Humanity brings free, hands-on art lessons to seniors, children in low-income schools, and hospital and hospice patients, people who rarely get the chance to make art. Working through the organizations these communities already trust, we meet people where they are and leave behind more than a painting: confidence, connection and a reason to keep creating.</p>
   </div></div>
   <style>
   .board{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
@@ -258,29 +260,27 @@ html{background:var(--bg)}
   .gal .art svg{display:block;width:100%;height:100%;border-radius:2px}
   .gal h3{font-size:22px}
   .gal .meta{color:var(--soft);font-size:15px}
-  .gal .tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg)}
-  @media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:900px){.gal{gap:32px 20px}}
   </style>
   <div class="band" style="background:light-dark(#FFF8EA,#36261C);border-top:1.5px solid var(--line)"><div class="wrap">
     <h2>Sample projects</h2>
-    <p style="margin-top:12px;color:var(--soft);max-width:40em">A taste of what participants paint in a session. These are illustrated examples; photos of real work will go here once sessions begin.</p>
     <ul class="gal">
       <li>
         <div class="art"><svg viewBox="0 0 80 100" role="img" aria-label="Example painting: three sunflowers in a blue vase"><rect width="80" height="100" fill="#F0E2BE"/><rect y="72" width="80" height="28" fill="#B8693E"/><path d="M30 92 Q28 74 32 66 L48 66 Q52 74 50 92 Z" fill="#6E8DAA"/><path d="M40 66 L34 38 M40 66 L40 30 M40 66 L48 40" stroke="#4F5A2A" stroke-width="2" fill="none"/><g fill="#E3A33B"><circle cx="34" cy="34" r="9"/><circle cx="40" cy="24" r="10"/><circle cx="49" cy="36" r="8"/></g><g fill="#5A3A22"><circle cx="34" cy="34" r="3.5"/><circle cx="40" cy="24" r="4"/><circle cx="49" cy="36" r="3"/></g></svg></div>
-        <div><h3>Sunflower still life</h3><p class="meta">Acrylic · about 60 min</p><span class="tag">Beginner friendly</span></div>
+        <div><h3>Sunflower still life</h3><p class="meta">Acrylic · 60 min</p></div>
       </li>
       <li>
         <div class="art"><svg viewBox="0 0 80 100" role="img" aria-label="Example painting: overlapping watercolor circles"><rect width="80" height="100" fill="#FFFDF8"/><g opacity=".75"><circle cx="30" cy="34" r="18" fill="#E3A33B"/><circle cx="50" cy="44" r="18" fill="#B53B28"/><circle cx="32" cy="62" r="18" fill="#6E8DAA"/><circle cx="52" cy="72" r="14" fill="#6B6B2E"/></g></svg></div>
-        <div><h3>Circle painting</h3><p class="meta">Watercolor · about 45 min</p><span class="tag">Good for memory care</span></div>
+        <div><h3>Circle painting</h3><p class="meta">Watercolor · 45 min</p></div>
       </li>
       <li>
         <div class="art"><svg viewBox="0 0 80 100" role="img" aria-label="Example painting: ocean waves under a setting sun"><rect width="80" height="100" fill="#E9B8A0"/><circle cx="40" cy="42" r="14" fill="#E3A33B"/><rect y="50" width="80" height="50" fill="#5E7D9A"/><path d="M0 60 Q10 54 20 60 T40 60 T60 60 T80 60" stroke="#F0E2BE" stroke-width="2.5" fill="none"/><path d="M0 72 Q10 66 20 72 T40 72 T60 72 T80 72" stroke="#F0E2BE" stroke-width="2.5" fill="none" opacity=".8"/><path d="M0 84 Q10 78 20 84 T40 84 T60 84 T80 84" stroke="#F0E2BE" stroke-width="2.5" fill="none" opacity=".6"/></svg></div>
-        <div><h3>Sunset over the waves</h3><p class="meta">Watercolor · about 60 min</p><span class="tag">Color mixing</span></div>
+        <div><h3>Sunset over the waves</h3><p class="meta">Watercolor · 60 min</p></div>
       </li>
       <li>
         <div class="art"><svg viewBox="0 0 80 100" role="img" aria-label="Example collage: torn paper hills and a sun"><rect width="80" height="100" fill="#F0E2BE"/><circle cx="58" cy="24" r="10" fill="#B53B28"/><path d="M0 62 Q16 44 34 58 Q52 40 80 56 L80 100 L0 100 Z" fill="#A9B89A"/><path d="M0 74 Q20 62 40 74 Q60 64 80 72 L80 100 L0 100 Z" fill="#6B6B2E"/><path d="M0 88 Q24 80 46 88 Q64 82 80 88 L80 100 L0 100 Z" fill="#B8693E"/></svg></div>
-        <div><h3>Paper collage landscape</h3><p class="meta">Torn paper and glue · about 45 min</p><span class="tag">No brushes needed</span></div>
+        <div><h3>Paper collage landscape</h3><p class="meta">Torn paper and glue · 45 min</p></div>
       </li>
     </ul>
   </div></div>
